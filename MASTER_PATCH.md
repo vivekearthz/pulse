@@ -3237,6 +3237,45 @@ export function receiptForOutcome(outcome: string, autoPublish: boolean): { stat
   return { state: "rejected", reason: outcome };
 }
 
+/**
+ * Public read sources for client-rendered portals (publishable keys only; the
+ * same values the portal ships to every browser). Maps /listing/<section>/<uuid>.
+ */
+const PORTAL_PUBLIC_RECORDS: Record<string, { base: string; key: string; tables: Record<string, string> }> = {
+  "mypropey.com": {
+    base: "https://eoeynidaopypkyzgrefp.supabase.co/rest/v1/",
+    key: "sb_publishable_qIlVTEgyZoQosX2lnueq5Q_0xGJCtLp",
+    tables: {
+      residential: "residential_listings_public", commercial: "commercial_listings_public",
+      hotels: "hotel_listings_public", hospitals: "hospital_listings_public",
+      schools: "school_listings_public", universities: "university_listings_public",
+      colleges: "college_listings_public",
+    },
+  },
+};
+
+export function portalPublicRecordSource(listingUrl: string): { url: string; key: string } | null {
+  let u: URL;
+  try { u = new URL(listingUrl); } catch { return null; }
+  if (u.protocol !== "https:") return null;
+  const cfg = PORTAL_PUBLIC_RECORDS[u.hostname.replace(/^www\./, "")];
+  const m = u.pathname.match(/^\/listing\/([a-z]+)\/([0-9a-f-]{36})\/?$/i);
+  const table = m ? cfg?.tables[m[1].toLowerCase()] : undefined;
+  if (!cfg || !m || !table) return null;
+  return { url: `${cfg.base}${table}?id=eq.${m[2]}&select=id,title,description,status`, key: cfg.key };
+}
+
+/** A portal's own public record is proof only when it is published and carries this post's reference. */
+export function assessPortalPublicRecord(record: unknown, envelope: { ad_uid?: string | null }): { live: boolean; reason: string } {
+  const r = record as { status?: unknown; title?: unknown; description?: unknown } | null;
+  if (!r) return { live: false, reason: "public_record_not_found" };
+  if (r.status !== "published") return { live: false, reason: "public_record_not_published" };
+  const uid = envelope.ad_uid?.trim();
+  const text = `${typeof r.title === "string" ? r.title : ""}\n${typeof r.description === "string" ? r.description : ""}`;
+  if (!uid || !text.includes(uid)) return { live: false, reason: "public_record_identity_missing" };
+  return { live: true, reason: "public_record_verified" };
+}
+
 ```
 
 ```ts
