@@ -1,3 +1,236 @@
+# Fleet Patch v116 — one posting strategy for every portal, and four further Antigravity uses (22 Dec 2026)
+
+Apply inside your own code; do not overwrite unrelated custom code. Receipt of this file is
+not installation: republish and send the signed ack with live proof.
+
+v115 gave every portal its rollout shape. This release gives every portal the same content
+strategy and records four further uses of Antigravity. No safety rule from v115 is relaxed.
+
+## 1. Posting themes (every portal, both publishers)
+Each daily run writes two posts for one product. Post one and post two follow that product's
+line below, and the product's rule is checked by fixed code before anything is scheduled.
+
+| Product key | Post one | Post two | Rule that is enforced | Publisher |
+| --- | --- | --- | --- | --- |
+| mypropey | one practical tip for a home buyer | one practical tip for an owner or renter | Never mention online checkout, booking amounts or fees for property. | Command Center |
+| pahlastep | how a seller lists and presents a business or asset | how a buyer enquires about and assesses one | No promises about returns or valuations. | Command Center |
+| alternatevisa | one visa alternative explained simply | one job-search habit | General information only; no promise of an approval or a job. | Command Center |
+| daretolaw | one everyday legal right explained in two sentences | how to prepare before speaking to a lawyer | Information only; no promise about the outcome of a case. | Command Center |
+| debug-portal | one debugging habit | one common software error explained in plain words | No performance numbers. | Command Center |
+| singlecompanion | a gentle wellbeing prompt | a small idea for feeling connected | No health claims and no pressure wording. | Command Center |
+| socialbooster | one habit for steady, honest social posting | how to plan a week of posts | No follower or reach promises. | SocialBooster |
+| orbit | one marketing habit for a small team | how to review what worked last week | No growth promises. | SocialBooster |
+| consulting | one question to ask before starting a software project | how to write a clear brief | No delivery-time or cost promises. | SocialBooster |
+| job-apply | one job-application habit | one way to check a job post is genuine | Job posts are about jobs only, never property. | SocialBooster |
+| referearn | one referral habit | how to introduce someone well | No earnings promises. | SocialBooster |
+| bella-studio | one presenting tip | one video-script tip | No invented results. | SocialBooster |
+| viberoom | one styling idea | one shared-plan idea | Adult audience; no legal advice. | SocialBooster |
+| grantgenius | one grant-readiness habit | one common application mistake | No funding promises. | SocialBooster |
+| innovaxis-invoice | one invoicing habit | one GST record-keeping habit | No tax advice. | SocialBooster |
+
+- A product with no line here writes one real benefit per post and keeps every v115 check.
+- A post that breaks its product's rule is refused with the reason; the writer may fix that
+  one reason once and send again.
+- Themes change only in Command Center's theme list; portals do not keep their own copy.
+
+## 2. What each kind of portal does
+- **Shape A portals (the default):** build nothing. Keep the product page, brand-kit entry and
+  campaign picture correct. Your themes above are applied by whichever publisher posts for you.
+- **SocialBooster (Shape B):** add the theme lines for the products it publishes to its own
+  Antigravity automation message, and refuse a post that breaks its product's rule in the same
+  fixed check step as the v115 checks. Channels stay facebook, bluesky, telegram, discord.
+  Products that are still missing a brand-kit entry (name, secure product page, campaign
+  picture) are added there first; until then nothing is posted for them.
+- **Command Center (Shape B):** enforces the rules above for the products it publishes on
+  LinkedIn and Pinterest. Built and checked on 22 December 2026.
+
+## 3. Four further Antigravity uses (hosted by Command Center; portals build nothing)
+All four use Command Center's own delivery key and the v115 signature rules, at
+https://command.innovexsis.com/api/public/hooks/antigravity-work. Antigravity hands in text only. It cannot publish a page, change a site, set
+a time or send a message.
+
+| Use | What is handed in | Fixed checks | What happens |
+| --- | --- | --- | --- |
+| Weekly article draft | Title, description, plain-text sections | Same link, contact, number and promise checks as a post; no markup; at least 500 words; the product's rule | Saved unpublished. The existing weekly editor check (score 80 or more) decides. One waiting draft per portal |
+| Read-only site check | Addresses seen failing (at most 8) | Only secure addresses on the portal's own verified site; redirects off the site are not followed | Recorded as a finding only when Command Center's own read fails too |
+| Repair brief | A paste-ready brief for a portal with no repository | Names the portal and the current release, carries the release address, no key shapes, no outside links | Stored for the owner to paste; a built-in brief is always available |
+| Listing headline | One headline per listing (at most 80 characters) | No number that is not in the listing, no contact, link, promise or pressure wording | Replaces only the first line of an unsent, already cleaned listing |
+
+- Site checks are read-only: GET requests only, no sign-in, no form, no change to any portal.
+- A portal that wants any of these for its own site asks Command Center; it does not build a
+  second receiver.
+
+## 4. Listings with no details
+A group post that has nothing left after names and phone numbers are removed is closed and is
+never published as a bare headline with the contact block. Receivers should also refuse a
+listing whose body is empty.
+
+## 5. What must still never happen
+- No direct posting by Antigravity or any agent browser. No automated likes, comments or direct
+  messages.
+- No key, token or credential in chat, logs, reports, files or replies.
+- No article published without the editor check. No finding recorded without Command Center's
+  own read. No headline that adds a fact.
+- This adds no hourly job on any portal.
+
+## Carried forward from v115
+# Fleet Patch v115 — Antigravity daily autoposting for every portal (22 Dec 2026)
+
+Apply inside your own code; do not overwrite unrelated custom code. Receipt of this file is
+not installation: republish and send the signed ack with live proof.
+
+Source: SocialBooster built and proved a workflow in which Google Antigravity writes social
+posts every day and the portal checks, schedules, publishes and reports on them with no human
+step. This release rolls it out. Do not weaken any safety rule to make a rollout easier.
+
+## 1. Your rollout shape (recorded here; this file is your assignment)
+
+- **Shape A, central (default):** you build nothing. A central publisher posts for you. You
+  only keep your product page, brand-kit entry and campaign picture correct.
+- **Shape B, per portal:** only a portal that owns its own social accounts builds the receiver
+  in sections 2 to 7, with its own Antigravity automation and its own delivery key.
+- Never run both shapes for the same product on the same social account: that double-posts.
+
+| Portal | Shape | Who publishes | Where |
+| --- | --- | --- | --- |
+| SocialBooster | B (built, proven) | SocialBooster | Facebook, Bluesky, Telegram, Discord — product keys in section 8 |
+| Command Center | B (built 22 Dec) | Command Center | LinkedIn (both accounts) and Pinterest — keys mypropey, pahlastep, alternatevisa, daretolaw, debug-portal, singlecompanion |
+| MyPropey | A | Command Center | LinkedIn, Pinterest |
+| PahlaStep | A | Command Center | LinkedIn, Pinterest |
+| AlternateVisa (Kimi Search) | A | Command Center | LinkedIn, Pinterest |
+| Dare to Law | A | Command Center | LinkedIn, Pinterest |
+| Debug Portal | A | Command Center | LinkedIn, Pinterest |
+| Singlecompanion | A | Command Center | LinkedIn, Pinterest |
+| Every other portal (Job Apply, Bella Studio, ReferEarn, Innovexsis Orbit, VibeRoom, GrantGenius, Innovaxis Invoice, Email Google Buddy and all internal copies) | A | SocialBooster, once the product has a brand-kit entry there | SocialBooster's channels |
+
+Command Center never posts Antigravity drafts on Facebook, Bluesky, Telegram or Discord; those
+accounts belong to SocialBooster's path. A Shape A portal must not build a receiver, must not
+create a delivery key and must not start its own Antigravity automation.
+
+What a Shape A portal does now:
+1. Confirm your product page is secure (https) on your own domain and loads.
+2. Confirm your brand-kit entry (name, product page, campaign picture) is correct.
+3. Report in your signed ack: shape A, product page address, picture present yes/no.
+
+## 2. The contract (Shape B only — implement exactly)
+
+POST https://<portal custom domain>/api/public/hooks/antigravity-drafts
+
+- Header x-drafts-signature: HMAC-SHA256, lowercase hex, of the exact raw request body, keyed
+  with that portal's own delivery key. An optional sha256= prefix is accepted.
+- Body, JSON, under 60 KB:
+  {"signed_at":"2026-12-22T14:30:00Z","product":"career-os","channels":["facebook","bluesky"],"drafts":["First post wording","Second post wording"]}
+- signed_at must be within five minutes of the portal's clock, otherwise 401.
+- product is a brand-kit key. channels is optional; without it every connected channel is used.
+- 1 to 10 drafts, each 40 to 3000 characters of wording.
+- The delivery cannot carry a send time, an approval flag or a direct-send instruction. Unknown
+  fields are ignored.
+- Compare signatures in constant time. With no key saved, or a key under 20 characters, refuse
+  every delivery. Unsigned, stale and wrongly signed requests get 401 and change nothing.
+- Reply: saved, scheduled_automatically, held_for_review, last_run, and per draft the problems
+  found and what happened on each channel.
+
+## 3. Checks every draft must pass (fixed rules, not AI opinion)
+
+A draft that fails any of these is refused and the reply says why:
+1. Length within limits after links are removed.
+2. No insecure (http://) link. No link to any site except that product's own page and
+   Innovexsis Consulting.
+3. No banned phrase from the shared safety list. No guarantee, invented number or pressure tactic.
+4. No email address in the wording. A phone number is replaced by the approved contact link.
+5. Any link in the draft is removed; the portal adds its own tracked product link
+   (utm_source=<channel>&utm_medium=social&utm_campaign=app-<product>).
+6. The required disclaimer is added for immigration and similar regulated wording.
+7. The contact block comes from the shared brand-kit formatter and is never written by AI.
+8. The post is fitted to each channel's length with the shared caption builder, and the exact
+   product-link and phone-masking checks run after fitting.
+9. Every post carries the product's own picture; a post with no matching picture is not sent.
+
+## 4. Automatic approval
+
+- A post that passes section 3 is approved by the same function a human click would call: it
+  re-checks that the channel is connected and the destination is valid, then queues it. A signed
+  sender must never bypass that function or send directly.
+- Allowance: at most two automatic posts per channel per daily run. Extras take the next days,
+  up to 30 days ahead. Beyond that they are held.
+- Duplicates: key each saved post by wording hash, product and channel, so a repeated delivery
+  saves nothing twice.
+- Held posts: anything that fails, or whose channel is not connected, stays unposted in a review
+  list with its reason. Every later delivery retries all held posts.
+- Off switch: one saved setting returns the portal to manual approval. Default is on.
+- A failure inside automatic approval leaves every post safely held; it never sends.
+
+## 5. Schedule
+
+- Antigravity automation: every day at 8:00 PM India time, two posts for one product, rotating
+  through the product list by day of year.
+- Portal publish run: once a day inside 9:30 to 9:59 PM India time (SocialBooster 9:48 PM,
+  Command Center 9:35 PM). No hourly schedules; add no new job when an existing publisher can
+  carry the run.
+- Scheduled jobs call the portal's custom domain with the private scheduler credential, never a
+  hosting-provider address and never a publishable key.
+
+## 6. Reports to the owner
+
+- One short email per delivery: how many were scheduled, how many were held and where to look.
+- One daily report after the publish run with a section for these posts: posted (with a link to
+  each post where the network gives one), scheduled, held, not sent, and "Nothing needs your
+  attention" only when held and not-sent are both zero.
+- Reports go to the owner inbox on record, from the portal's own verified sending domain. Escape
+  every stored value. Never include keys, tokens or provider error detail.
+- A failed report never undoes or blocks a post.
+
+## 7. Antigravity setup per sender (Shape B only)
+
+1. Antigravity: Settings → Environments → + Add variable (a variable, not a network secret,
+   because the script must read it to sign). SocialBooster: SOCIALBOOSTER_DRAFTS_SECRET.
+   Command Center: COMMAND_CENTER_DRAFTS_SECRET. Another Shape B portal uses its own name and key.
+2. The key is generated in the portal's secure form, pasted once into Antigravity and never
+   shown in chat, logs or files.
+3. Each new Antigravity conversation starts with an empty workspace, so the automation prompt
+   must be self-contained: it recreates the sender script every run.
+4. The automation message is copied from the publishing portal's own screen (Command Center:
+   /antigravity). It writes two posts of 60 to 600 characters with no links, phone numbers,
+   email addresses, hashtags, guarantees, invented numbers or pressure tactics, signs the body
+   and sends it. If a draft is refused it rewrites that draft once for the stated reason only.
+
+## 8. Product keys
+
+- SocialBooster accepts: parent, career-os, trustcheck, filing-shield, verified-living,
+  flex-workspace, green-route, gulf-bridge, return-ready, relocation, h1b-pivot, decisionos.
+- Command Center accepts: mypropey, pahlastep, alternatevisa, daretolaw, debug-portal,
+  singlecompanion.
+- A new product needs a brand-kit entry (name, own secure page, campaign picture) before it can
+  be delivered; an unknown key is refused with the list of valid keys.
+
+## 9. Acceptance tests (Shape B portals, before "done")
+
+1. Unsigned, stale (over five minutes) and wrongly signed deliveries return 401 and save nothing.
+2. A draft with a foreign link, an http:// link, an email address or a guarantee is refused with its reason.
+3. A clean draft to a connected channel is scheduled automatically and appears in the queue.
+4. A clean draft to an unconnected channel is held with its reason and never posted.
+5. A third post for one channel on the same day is booked for the next day.
+6. The same delivery sent twice saves nothing the second time.
+7. One real post per connected channel is published and read back from the network with the
+   picture, the tracked product link and the contact block.
+8. The per-delivery email and the daily report arrive in the owner inbox.
+9. Test posts that must not go public are cancelled before the publish run.
+Report each item as passed, failed or not tested. HTTP acceptance alone is not a pass; item 7
+needs a read-back from the network itself.
+
+## 10. Rules that must not be relaxed
+
+- No key, token or credential in chat, logs, reports, files or replies. Portals do not share
+  delivery keys; Command Center passes guidance, never raw credentials.
+- No direct posting by Antigravity or any agent browser. No automated likes, comments or direct
+  messages.
+- No text-only post when the product picture is missing. No replay of a send whose outcome is
+  unknown.
+- Customer workspaces never use the owner's AI accounts or social accounts through this path; it
+  is for the owner workspace only.
+- Hosting and existing schedules stay as they are; this adds no hourly job.
+
+## Carried forward from v114
 # Fleet Patch v114 — No online property checkout, reference-date price guard & live WA approvals (21 Dec 2026)
 
 Apply inside your own code; do not overwrite unrelated custom code. Receipt of this file is
@@ -3467,6 +3700,19 @@ export function assessPortalPublicRecord(record: unknown, envelope: { ad_uid?: s
   const text = `${typeof r.title === "string" ? r.title : ""}\n${typeof r.description === "string" ? r.description : ""}`;
   if (!uid || !text.includes(uid)) return { live: false, reason: "public_record_identity_missing" };
   return { live: true, reason: "public_record_verified" };
+}
+
+/**
+ * True when a cleaned listing still says something of its own. A post that was
+ * only a name and a phone number is empty once those are removed; it is never
+ * published as a bare "Business Opportunity" with the contact block.
+ */
+export function groupListingHasDetails(text: string | null | undefined): boolean {
+  const lines = String(text ?? "").split("\n");
+  const at = lines.findIndex((l) => /\p{L}/u.test(l));
+  if (at < 0) return false;
+  const body = lines.slice(at + 1).join("\n").split(/\n\s*[—–-]{1,3}\s*\n/)[0] ?? "";
+  return (body.match(/\p{L}/gu) ?? []).length >= 30;
 }
 
 ```
