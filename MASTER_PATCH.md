@@ -1,3 +1,39 @@
+# Fleet Patch v119 — specialists do everything except UI/UX design (23 Dec 2026)
+
+Apply inside your own code; do not overwrite unrelated custom code. Receipt of this file is
+not installation: republish and send the signed ack with live proof.
+
+The owner has tightened the specialist-first rule. It replaces every earlier wording that left
+"final implementation" or any other non-design work with Lovable.
+
+## 1. The rule, copied exactly
+Put this line FIRST in your portal's own rulebook (the top of the root AGENTS.md / project
+knowledge and the first line under Core in project memory), above every other rule:
+
+"TOPMOST RULE #1 (owner 2026-12-23, all Innovexsis portals): every task except UI/UX design is sent to the ranked specialist provider for that kind of work; Lovable does UI/UX design only."
+
+## 2. What it means in practice
+- Sent to specialists: search, research, analysis, SEO, audits, content and copy drafting,
+  coding, debugging, code review, data work, security review, test writing and planning.
+- Kept with Lovable: UI/UX design only — layout, look, wording placement on screens and the
+  visual check of a screen.
+- Pick the specialist by the shared ranking for that kind of work (benchmark + health ranked,
+  free providers first, as published in the shared model registry). Send to the next ranked
+  provider when the first is unavailable; do not fall back to Lovable for non-design work.
+- Use your portal's own provider keys and routing. No new paid plan is authorised by this rule.
+
+## 3. Safety that does not change
+- Review every specialist answer before it is used; reject unsafe, wrong or unsupported parts.
+- Never send secrets, key values or private customer data to a provider.
+- Security, consent, tenant isolation, payment proof and tests are never weakened to save credits.
+- Saving is reported only from measured readings. The rule lowers how much work Lovable does;
+  it cannot make Lovable chat itself free.
+
+## 4. Proof
+Your signed ack states that the line in section 1 is the first rule of your rulebook, copied
+exactly. An ack without it is not counted.
+
+## Carried forward from v118
 # Fleet Patch v118 — company registration number on every portal (23 Dec 2026)
 
 Apply inside your own code; do not overwrite unrelated custom code. Receipt of this file is
