@@ -1,3 +1,166 @@
+# Fleet Patch v118 — company registration number on every portal (23 Dec 2026)
+
+Apply inside your own code; do not overwrite unrelated custom code. Receipt of this file is
+not installation: republish and send the signed ack with live proof.
+
+The owner has supplied the real registration number of Innovexsis Consulting LLP.
+This replaces the v117 line "No registration number is shown until Command Center publishes the real one".
+
+## 1. Company footer
+Add one visible line to the v117 company footer on every public page, directly under the company name:
+- "LLPIN: ACX-4212"
+Copy it exactly, with the hyphen and no spaces. Never print any other registration number,
+a CIN, a GST number or a placeholder beside it.
+
+## 2. Ownership details for search engines
+In the Organization entry of the v117 JSON-LD block add:
+
+```json
+"identifier": { "@type": "PropertyValue", "propertyID": "LLPIN", "value": "ACX-4212" }
+```
+
+Change nothing else in that block. Still no star rating, review count or price.
+
+## 3. Proof
+Your live homepage shows the line "LLPIN: ACX-4212" as page text, and the same
+value appears once in the JSON-LD. Command Center reads the live page; a signed ack without
+the line on the live site is not counted.
+
+## Carried forward from v117
+# Fleet Patch v117 — one company identity, honest reviews, next offers and search readiness (23 Dec 2026)
+
+Apply inside your own code; do not overwrite unrelated custom code. Receipt of this file is
+not installation: republish and send the signed ack with live proof.
+
+Every public portal shows who operates it, tells search engines the same thing, asks every
+customer for an honest review in the same way, and offers the next useful Innovexsis service.
+Command Center reads each live site every three days and scores it; nothing is taken on trust.
+
+## 1. Company footer on every public page
+Show, in visible page text (not only inside a script):
+- "<Portal name> — an official platform by Innovexsis Consulting LLP", the company name linked to https://www.innovexsis.com
+- Registered office: 102, Orchid Business Park, Sector 48, Sohna Road, Gurgaon, Haryana 122018, India
+- Email director@innovexsis.com
+- Links: "Rate us on Trustpilot" (your row below), "Check this site on ScamAdviser" (your row below), "Privacy" (https://www.innovexsis.com/privacy)
+- Spell the company exactly "Innovexsis Consulting LLP" (double s). Never "Innovexis".
+- No registration number is shown until Command Center publishes the real one. Never print a placeholder.
+- Phone numbers keep the existing rules: none in social posts; contact blocks come from the shared brand kit.
+
+## 2. Ownership details for search engines
+Put one JSON-LD block in the head of every public page with two entries: the company
+(Organization, id https://www.innovexsis.com/#organization) and your portal as its service, using
+the type in your row. Example for Dare to Law — replace only the second entry with your own
+name, address and type:
+
+```json
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.innovexsis.com/#organization",
+      "name": "Innovexsis Consulting LLP",
+      "url": "https://www.innovexsis.com",
+      "telephone": "+919717220498",
+      "email": "director@innovexsis.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "102, Orchid Business Park, Sector 48, Sohna Road",
+        "addressLocality": "Gurgaon",
+        "addressRegion": "Haryana",
+        "postalCode": "122018",
+        "addressCountry": "IN"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/company/innovexsis-consulting"
+      ],
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "LLPIN",
+        "value": "ACX-4212"
+      }
+    },
+    {
+      "@type": "LegalService",
+      "@id": "https://daretolaw.com/#service",
+      "name": "Dare to Law",
+      "url": "https://daretolaw.com",
+      "description": "Indian legal answers and advocate-reviewed documents.",
+      "provider": {
+        "@id": "https://www.innovexsis.com/#organization"
+      }
+    }
+  ]
+}
+```
+
+- Never add a star rating, review count or price range to this block. Search engines do not
+  accept a business marking up its own third-party reviews, and an invented figure risks a penalty.
+- Keep your existing per-page title, description and self-referencing canonical (v50).
+
+## 3. Your row
+| Portal | Address | Type | Review link | Site-check link | Next offer to show |
+| --- | --- | --- | --- | --- | --- |
+| mypropey | https://mypropey.com | RealEstateAgent | https://www.trustpilot.com/evaluate/mypropey.com | https://www.scamadviser.com/check-website/mypropey.com | Dare to Law — https://daretolaw.com |
+| pahlastep | https://pahlastep.com | OnlineBusiness | https://www.trustpilot.com/evaluate/pahlastep.com | https://www.scamadviser.com/check-website/pahlastep.com | Debug My Software — https://debugmysoftware.com |
+| alternatevisa | https://alternatevisa.com | WebSite | https://www.trustpilot.com/evaluate/alternatevisa.com | https://www.scamadviser.com/check-website/alternatevisa.com | none |
+| daretolaw | https://daretolaw.com | LegalService | https://www.trustpilot.com/evaluate/daretolaw.com | https://www.scamadviser.com/check-website/daretolaw.com | Comverse — https://innovexsis.com/products/whatsapp |
+| socialbooster | https://socialbooster.innovexsis.com | SoftwareApplication | https://www.trustpilot.com/evaluate/innovexsis.com | https://www.scamadviser.com/check-website/innovexsis.com | none |
+| bella-studio | https://aipresenter.innovexsis.com | SoftwareApplication | https://www.trustpilot.com/evaluate/innovexsis.com | https://www.scamadviser.com/check-website/innovexsis.com | none |
+| job-apply | https://verifiedjobs.innovexsis.com | WebSite | https://www.trustpilot.com/evaluate/innovexsis.com | https://www.scamadviser.com/check-website/innovexsis.com | none |
+| debug-portal | https://debugmysoftware.com | SoftwareApplication | https://www.trustpilot.com/evaluate/debugmysoftware.com | https://www.scamadviser.com/check-website/debugmysoftware.com | Innovexsis Marketing — https://www.innovexsis.com |
+| singlecompanion | https://singlecompanion.com | WebSite | https://www.trustpilot.com/evaluate/singlecompanion.com | https://www.scamadviser.com/check-website/singlecompanion.com | none |
+| referearn | https://referearn.innovexsis.com | WebSite | https://www.trustpilot.com/evaluate/innovexsis.com | https://www.scamadviser.com/check-website/innovexsis.com | AlternateVisa — https://alternatevisa.com |
+| orbit | https://martech.innovexsis.com | ProfessionalService | https://www.trustpilot.com/evaluate/innovexsis.com | https://www.scamadviser.com/check-website/innovexsis.com | none |
+| consulting | https://www.innovexsis.com | ProfessionalService | https://www.trustpilot.com/evaluate/innovexsis.com | https://www.scamadviser.com/check-website/innovexsis.com | Innovaxis Invoice — https://invoice.innovexsis.com; Sentinel — https://innovexsis.com/products/spendguard |
+| invoice | https://invoice.innovexsis.com | SoftwareApplication | https://www.trustpilot.com/evaluate/innovexsis.com | https://www.scamadviser.com/check-website/innovexsis.com | Corporate Advisory — https://corporate.innovexsis.com |
+
+Sub-sites of innovexsis.com share the company's review profile. The Google review link for
+every portal is https://search.google.com/local/writereview?placeid=ChIJMYYj2UgZDTkRW-s-hR2fIQ4.
+
+## 4. Customer score and review request (no gating)
+After a completed order or a finished free tool, show a small 1–5 score prompt that can be
+dismissed. Then, for EVERY score:
+1. Show the same two buttons: "Review on Trustpilot" and "Review on Google".
+2. Send the score from your server, signed with your normal portal sync key (header
+   X-Sync-Signature), to https://command.innovexsis.com/api/public/portal/trust-pulse:
+   {"portal_key":"<your key>","score":1-5,"service":"<what was completed>","comment":"<optional>","reply_email":"<optional, only if the customer typed it>","signed_at":"<ISO time, within five minutes>"}
+   The reply carries review_links and next_steps; use them rather than hard-coding.
+3. For a score of 1–3, additionally show "Tell us what went wrong" with an optional comment and
+   email. Command Center alerts director@innovexsis.com. The review buttons stay visible.
+
+Never: hide the review buttons from low scores, offer anything in return for a review, ask for
+a particular rating, write or post a review yourself, or ask staff, friends or family to
+review. Google and Trustpilot remove reviews collected that way and can restrict the profile.
+Do not store the score in your own database beyond what you need to avoid asking twice.
+
+## 5. Next offer (cross-sell)
+On the confirmation screen, after the review buttons, show at most one "You may also need"
+card: the first entry of next_steps, or your row above. Journeys:
+- **Property and legal:** MyPropey (https://mypropey.com) → TrustCheck (no page yet — do not link) → Dare to Law (https://daretolaw.com) → Comverse (https://innovexsis.com/products/whatsapp) → Pulse (https://innovexsis.com/products/social)
+- **Founders and business buyers:** PahlaStep (https://pahlastep.com) → Debug My Software (https://debugmysoftware.com) → Innovexsis Marketing (https://www.innovexsis.com) → Innovaxis Invoice (https://invoice.innovexsis.com) → Corporate Advisory (https://corporate.innovexsis.com)
+- **AI cost control:** Innovexsis Marketing (https://www.innovexsis.com) → Sentinel (https://innovexsis.com/products/spendguard) → Ledger (https://innovexsis.com/products/outcomeos)
+- **Careers:** SkillSync (https://innovexsis.com/skillsync) → Interview Copilot (https://innovexsis.com/interview-copilot) → ReferEarn (https://referearn.innovexsis.com) → AlternateVisa (https://alternatevisa.com)
+- A product with no live page is never linked or advertised: TrustCheck, Samadhan-UPI, GovSchemeOS.
+- No price is shown on another portal's card; link to that portal's own page.
+- Property rules from v114 stay: no checkout, fee or escrow wording on a property listing.
+
+## 6. Search readiness Command Center checks on your live site
+- The home page answers over https and carries no no-index mark.
+- /robots.txt is a real text file and does not block the whole site.
+- /sitemap.xml is a real page list (urlset or sitemapindex) of your public pages.
+- Sections 1 and 2 are visible in the served page (server-rendered, not added only after the
+  page loads in a browser).
+IndexNow and sitemap submission continue from Command Center's existing run; build no second
+submitter and no nightly GitHub job for it.
+
+## 7. What must never happen
+- No invented reviews, ratings, customer counts, awards or registration numbers.
+- No pages written only to catch a search phrase with no real content behind them.
+- No promise of a ranking position to anyone.
+- No customer phone number or name sent to Command Center in the score message.
+
+## Carried forward from v116
 # Fleet Patch v116 — one posting strategy for every portal, and four further Antigravity uses (22 Dec 2026)
 
 Apply inside your own code; do not overwrite unrelated custom code. Receipt of this file is
