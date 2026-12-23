@@ -3708,10 +3708,20 @@ export function assessPortalPublicRecord(record: unknown, envelope: { ad_uid?: s
  * published as a bare "Business Opportunity" with the contact block.
  */
 export function groupListingHasDetails(text: string | null | undefined): boolean {
-  const lines = String(text ?? "").split("\n");
+  const body = String(text ?? "")
+    .replace(/\r\n?/g, "\n")
+    .split(/\n\s*[—–-]{1,3}\s*\n/, 1)[0]
+    ?.trim() ?? "";
+  const lines = body.split("\n");
   const at = lines.findIndex((l) => /\p{L}/u.test(l));
   if (at < 0) return false;
-  const body = lines.slice(at + 1).join("\n").split(/\n\s*[—–-]{1,3}\s*\n/)[0] ?? "";
+  const headline = lines[at]?.trim() ?? "";
+  const following = lines.slice(at + 1).join("\n").trim();
+  // Sanitation adds a standalone bold headline when the original has no usable
+  // heading. With nothing after it, only that generated headline remains.
+  // Otherwise the first line is listing content too: many genuine adverts are
+  // one paragraph, or put their facts there with only figures on later lines.
+  if (!following && /^\*[^*\n]+\*$/.test(headline)) return false;
   return (body.match(/\p{L}/gu) ?? []).length >= 30;
 }
 
