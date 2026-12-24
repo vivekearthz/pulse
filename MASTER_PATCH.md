@@ -1,3 +1,61 @@
+# MASTER PATCH v120 — AMD full review, Lovable for hosting only, investor enquiries (TOPMOST)
+
+Signed delivery of this file is not installation. Read it, apply it, republish and send the signed ack with live proof.
+
+## 1. The top rules, copied exactly
+Put these three lines FIRST in your portal's own rulebook (top of the root AGENTS.md / project
+knowledge and first under Core in project memory), in this order:
+
+"TOPMOST RULE #1 (owner 2026-12-23, all Innovexsis portals): every task except UI/UX design is sent to the ranked specialist provider for that kind of work; Lovable does UI/UX design only."
+"TOPMOST RULE #2 (owner 2026-12-24, all Innovexsis portals): every non-UI change goes to NVIDIA first; then AMD, a full production reviewer and not a prototype tool, reviews NVIDIA's response; never both at the same time."
+"TOPMOST RULE #3 (owner 2026-12-24, all Innovexsis portals): Lovable credits are spent only on UI/UX design and hosting; everything else, all processing included, goes to ranked specialist providers, and database, sign-in, sign-out, check-in, check-out, service use and payments talk directly to the portal's own providers."
+
+## 2. NVIDIA first, then AMD reviews NVIDIA's response
+- Step 1: send the full changed code to NVIDIA and wait for its complete answer.
+- Step 2: send that answer with the same code to AMD, which checks NVIDIA's work and the code.
+- Never send both at the same time. This replaces any earlier "best-benchmarked first" order.
+  Accept an automatic fix only after both complete reports and a full passing test run.
+- Use your own AMD key, or Command Center's signed AI access with task "code.review".
+- Never send secrets, key values or private, legal, health, payment or identity data to AMD.
+- If AMD is unreachable or refuses the key, say so to the owner and hold automatic fixes.
+  Never report an AMD review that did not happen.
+
+## 3. Lovable credits for UI/UX design and hosting only
+- All processing, at build time and while the portal runs (AI calls, research, analysis, code,
+  data work, scheduled and background jobs), goes to specialist providers picked by the shared
+  ranking. Keep paid Lovable AI switched off; never fall back to it.
+- Data, accounts, sign-in and sign-out: your own database project and your own sign-in client.
+- Check-in, check-out, service use and payments: your own server code calling your own payment
+  provider, confirming the amount and status from the provider before unlocking anything.
+- Email, AI, storage, scheduled jobs and connectors: your own provider accounts. Customer
+  WhatsApp still goes only through Command Center's signed shared sender.
+- Report each area separately as direct, still on Lovable, or not tested, from the running
+  configuration. Never claim full independence while one area remains.
+- Move data only with a rehearsed, owner-confirmed switch. Keep old records intact.
+
+## 4. Investor enquiries
+- Add an "Investor enquiries" link in your footer and contact page to
+  https://command.innovexsis.com/investor-enquiry?portal=<your portal_key>
+  It needs no code or key. Command Center alerts the owner's two WhatsApp numbers and three
+  mailboxes, so do not send your own duplicate owner alert.
+- If you keep your own investor form, submit it to the signed POST /api/public/portal/enquiry
+  with interest "Investor enquiry" and sourceChannel "investor_enquiry", keeping consent.
+- To confirm receipt: signed POST /api/public/portal/investor-enquiries with
+  {"portal_key": "...", "signed_at": "<now, ISO>"}. It returns request ids and times only.
+
+## 5. Enquiry delivery without false "interrupted" results
+- Store the exact request body before sending. After a timeout or lost answer, resend that same
+  body unchanged: same requestId, verifiedAt and consentAt. A new timestamp is refused as a
+  different enquiry.
+- Wait at least 15 seconds for Command Center. {"success": true} means the enquiry is saved.
+- No email or WhatsApp codes on enquiry forms, and never label a submitted email verified.
+
+## 6. Proof
+Your signed ack states that the three lines in section 1 are the first rules of your rulebook,
+copied exactly, and lists the AMD review result, each independence area and your investor link.
+An ack without these is not counted.
+
+## Carried forward from v119
 # Fleet Patch v119 — specialists do everything except UI/UX design (23 Dec 2026)
 
 Apply inside your own code; do not overwrite unrelated custom code. Receipt of this file is
@@ -1021,7 +1079,7 @@ export type CodingBenchmark = {
   healthy: boolean;
 };
 
-/** Minimum samples per provider before a ranking may decide the first reviewer. */
+/** Minimum samples per provider before its model may take part in a review. */
 export const MIN_BENCHMARK_SAMPLES = 3;
 
 export type ReviewOrder =
@@ -1029,8 +1087,8 @@ export type ReviewOrder =
   | { ok: false; reason: string };
 
 /**
- * Pick the first reviewer (sender) and the cross-validator from a fresh coding benchmark.
- * Quality decides; latency only breaks near-ties (within 0.25), so one slow reply cannot demote a model.
+ * Owner 2026-12-24: the order is fixed and sequential. NVIDIA is sent the work first; AMD then reviews
+ * NVIDIA's response. The benchmark only picks each provider's best healthy model.
  */
 export function pickReviewOrder(benchmarks: CodingBenchmark[]): ReviewOrder {
   const best = (p: ReviewProvider) =>
@@ -1042,9 +1100,7 @@ export function pickReviewOrder(benchmarks: CodingBenchmark[]): ReviewOrder {
   if (!amd || !nvidia) {
     return { ok: false, reason: `benchmark incomplete: need a healthy ${MIN_BENCHMARK_SAMPLES}-sample result from both AMD and NVIDIA` };
   }
-  const diff = amd.quality - nvidia.quality;
-  const amdFirst = Math.abs(diff) <= 0.25 ? amd.medianLatencyMs < nvidia.medianLatencyMs : diff > 0;
-  return amdFirst ? { ok: true, first: amd, second: nvidia } : { ok: true, first: nvidia, second: amd };
+  return { ok: true, first: nvidia, second: amd };
 }
 
 export type ReviewReport = {
@@ -1072,7 +1128,7 @@ export function implementationGate(scope: string[], reports: ReviewReport[]): Im
   if (scope.length === 0 || scope.some(path => !path.trim())) reasons.push("review scope is empty");
   const originator = reports.find(report => report.role === "originator");
   const reviewer = reports.find(report => report.role === "reviewer");
-  if (!originator || !reviewer || originator.provider === reviewer.provider) reasons.push("independent originator and reviewer required");
+  if (originator?.provider !== "nvidia" || reviewer?.provider !== "amd") reasons.push("NVIDIA must answer first and AMD must review NVIDIA's response");
   const candidate = originator?.candidateCommit;
   if (!candidate?.trim() || reviewer?.candidateCommit !== candidate) reasons.push("reports must bind to the same candidate commit");
   for (const p of ["amd", "nvidia"] as const) {
@@ -1218,7 +1274,7 @@ export type CodingBenchmark = {
   healthy: boolean;
 };
 
-/** Minimum samples per provider before a ranking may decide the first reviewer. */
+/** Minimum samples per provider before its model may take part in a review. */
 export const MIN_BENCHMARK_SAMPLES = 3;
 
 export type ReviewOrder =
@@ -1226,8 +1282,8 @@ export type ReviewOrder =
   | { ok: false; reason: string };
 
 /**
- * Pick the first reviewer (sender) and the cross-validator from a fresh coding benchmark.
- * Quality decides; latency only breaks near-ties (within 0.25), so one slow reply cannot demote a model.
+ * Owner 2026-12-24: the order is fixed and sequential. NVIDIA is sent the work first; AMD then reviews
+ * NVIDIA's response. The benchmark only picks each provider's best healthy model.
  */
 export function pickReviewOrder(benchmarks: CodingBenchmark[]): ReviewOrder {
   const best = (p: ReviewProvider) =>
@@ -1239,9 +1295,7 @@ export function pickReviewOrder(benchmarks: CodingBenchmark[]): ReviewOrder {
   if (!amd || !nvidia) {
     return { ok: false, reason: `benchmark incomplete: need a healthy ${MIN_BENCHMARK_SAMPLES}-sample result from both AMD and NVIDIA` };
   }
-  const diff = amd.quality - nvidia.quality;
-  const amdFirst = Math.abs(diff) <= 0.25 ? amd.medianLatencyMs < nvidia.medianLatencyMs : diff > 0;
-  return amdFirst ? { ok: true, first: amd, second: nvidia } : { ok: true, first: nvidia, second: amd };
+  return { ok: true, first: nvidia, second: amd };
 }
 
 export type ReviewReport = {
@@ -1269,7 +1323,7 @@ export function implementationGate(scope: string[], reports: ReviewReport[]): Im
   if (scope.length === 0 || scope.some(path => !path.trim())) reasons.push("review scope is empty");
   const originator = reports.find(report => report.role === "originator");
   const reviewer = reports.find(report => report.role === "reviewer");
-  if (!originator || !reviewer || originator.provider === reviewer.provider) reasons.push("independent originator and reviewer required");
+  if (originator?.provider !== "nvidia" || reviewer?.provider !== "amd") reasons.push("NVIDIA must answer first and AMD must review NVIDIA's response");
   const candidate = originator?.candidateCommit;
   if (!candidate?.trim() || reviewer?.candidateCommit !== candidate) reasons.push("reports must bind to the same candidate commit");
   for (const p of ["amd", "nvidia"] as const) {
@@ -1331,14 +1385,10 @@ describe("zero-credit independence", () => {
 
 const b = (provider: "amd" | "nvidia", quality: number, latency: number, samples = 3): CodingBenchmark => ({ provider, model: provider, quality, samples, medianLatencyMs: latency, healthy: true });
 
-describe("review order", () => {
-  it("puts the higher-quality model first even when slower", () => {
-    const r = pickReviewOrder([b("amd", 9.6, 9000), b("nvidia", 9.0, 900)]);
-    expect(r.ok && r.first.provider).toBe("amd");
-  });
-  it("uses latency only for near-ties", () => {
-    const r = pickReviewOrder([b("amd", 9.5, 9000), b("nvidia", 9.4, 900)]);
-    expect(r.ok && r.first.provider).toBe("nvidia");
+describe("review order (owner 2026-12-24)", () => {
+  it("sends NVIDIA first and AMD second whatever the benchmark says", () => {
+    const r = pickReviewOrder([b("amd", 9.9, 100), b("nvidia", 8.0, 9000)]);
+    expect(r.ok && [r.first.provider, r.second.provider]).toEqual(["nvidia", "amd"]);
   });
   it("refuses to decide on a one-sample benchmark", () => {
     expect(pickReviewOrder([b("amd", 9.9, 1, 1), b("nvidia", 9, 1)]).ok).toBe(false);
@@ -1347,9 +1397,12 @@ describe("review order", () => {
 
 describe("implementation gate", () => {
   const scope = ["a.ts", "b.ts"];
-  const full = (provider: "amd" | "nvidia") => ({ provider, model: provider, filesReviewed: scope, fullTestSuitePassed: true, complete: true, role: provider === "amd" ? "originator" as const : "reviewer" as const, candidateCommit: "candidate-1", testedCommit: "candidate-1", approved: true });
+  const full = (provider: "amd" | "nvidia") => ({ provider, model: provider, filesReviewed: scope, fullTestSuitePassed: true, complete: true, role: provider === "nvidia" ? "originator" as const : "reviewer" as const, candidateCommit: "candidate-1", testedCommit: "candidate-1", approved: true });
   it("allows only after both complete full reports", () => {
     expect(implementationGate(scope, [full("amd"), full("nvidia")]).allowed).toBe(true);
+  });
+  it("blocks AMD answering first with NVIDIA reviewing", () => {
+    expect(implementationGate(scope, [{ ...full("amd"), role: "originator" }, { ...full("nvidia"), role: "reviewer" }]).allowed).toBe(false);
   });
   it("blocks when one provider has not reported", () => {
     expect(implementationGate(scope, [full("nvidia")]).allowed).toBe(false);
